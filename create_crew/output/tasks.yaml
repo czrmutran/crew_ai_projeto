@@ -1,0 +1,95 @@
+pesquisa_de_conteudo:
+  description: >
+    Realizar a pesquisa em várias fontes, coletando dados atualizados e relevantes sobre Inteligência Artificial Generativa. Avaliar a qualidade e relevância do material encontrado.
+  expected_output: >
+    Um relatório de pesquisa que contém uma lista de conteúdos relevantes, incluindo artigos, livros e pesquisas acadêmicas sobre Inteligência Artificial Generativa.
+  agent: >
+    Agente de Pesquisa
+
+organizacao_de_topicos:
+  description: >
+    Classificar e organizar os tópicos encontrados durante a pesquisa em uma hierarquia lógica, permitindo uma estrutura coesa para o curso.
+  expected_output: >
+    Um documento estruturado com tópicos organizados hierarquicamente prontos para a criação do conteúdo do curso.
+  agent: >
+    Agente de Organização
+
+criacao_de_apostilas:
+  description: >
+    Compor conteúdos para apostilas de forma autônoma, incluindo explicações claras, exemplos práticos, exercícios e recursos complementares. Deve haver uma interface para que especialistas possam revisar e editar esse conteúdo.
+  expected_output: >
+    Apostilas completas que incluam explicações, exemplos práticos e exercícios, prontas para revisão.
+  agent: >
+    Agente de Criação de Conteúdo
+
+feedback_e_avaliacao:
+  description: >
+    Incorporar uma funcionalidade que permita a coleta de feedback dos alunos sobre os materiais fornecidos e como eles podem ser melhorados.
+  expected_output: >
+    Um relatório de feedback dos alunos com sugestões para ajustes e melhorias nas apostilas e materiais didáticos.
+  agent: >
+    Agente de Avaliação
+
+integracao_de_recursos_interativos:
+  description: >
+    Permitir a integração de recursos interativos como vídeos e quizzes nas apostilas, visando enriquecer a experiência de aprendizado dos alunos.
+  expected_output: >
+    Apostilas que incluem links e instruções claras para acessar recursos interativos.
+  agent: >
+    Agente de Interatividade
+
+gerenciamento_de_variantes_e_atualizacoes:
+  description: >
+    Manter um controle de versões das apostilas e conteúdos, permitindo atualizações contínuas conforme novas informações e melhores práticas surgem.
+  expected_output: >
+    Um sistema de controle de versões documentado, com um histórico de alterações e atualizações feitas.
+  agent: >
+    Agente de Gerenciamento de Versões
+
+planejamento_inicial:
+  description: >
+    Levantamento das necessidades dos usuários (educadores e alunos) e análise dos sistemas existentes que podem influenciar o projeto.
+  expected_output: >
+    Um documento contendo os requisitos dos usuários e uma análise dos sistemas existentes.
+  agent: >
+    Agente de Planejamento
+
+desenvolvimento_da_arquitetura_do_sistema:
+  description: >
+    Projeto e implementação da infraestrutura técnica que suportará todos os agentes e suas funcionalidades dentro do sistema.
+  expected_output: >
+    Documentação da arquitetura do sistema e implementação inicial da infraestrutura.
+  agent: >
+    Agente de Desenvolvimento
+
+implementacao_dos_agentes:
+  description: >
+    Programação e integração dos agentes que realizarão a pesquisa, organização e criação de conteúdos, garantindo que funcionem conforme o esperado.
+  expected_output: >
+    Agentes programados e funcionando, prontos para execução das tarefas atribuidas.
+  agent: >
+    Agente de Implementação
+
+interface_de_revisao_e_edicao:
+  description: >
+    Desenvolvimento de uma interface amigável para que os especialistas possam revisar e editar o material gerado, oferecendo suporte ao fluxo de trabalho.
+  expected_output: >
+    Uma interface de usuário funcional para revisão e edição de conteúdo.
+  agent: >
+    Agente de Interface
+
+testes_e_validacao:
+  description: >
+    Conduzir testes para verificar a efetividade e usabilidade do sistema, coletando feedback dos usuários finais para melhorias contínuas.
+  expected_output: >
+    Relatório com resultados de testes e feedback de usuários, contendo sugestões de melhorias.
+  agent: >
+    Agente de Testes
+
+treinamento_e_lancamento:
+  description: >
+    Preparar e realizar o treinamento dos usuários finais, assim como o planejamento e execução do lançamento oficial do sistema.
+  expected_output: >
+    Documentação de treinamento e um plano de lançamento com cronograma e responsabilidades.
+  agent: >
+    Agente de Treinamento

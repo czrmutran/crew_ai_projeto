@@ -1,0 +1,121 @@
+definir_objetivo_e_escopo_do_sistema:
+  description: >
+    Analisar o problema e definir claramente o objetivo e o escopo do sistema de agentes a ser desenvolvido.
+    Sistema que deve ser criado: {definicao_sistema}
+  expected_output: > 
+    Documento detalhado que descreve o objetivo do sistema, suas funcionalidades principais e o escopo do projeto.
+  agent: arquiteto_de_solucoes
+
+projetar_os_agentes_do_sistema:
+  description: >
+    Projetar os agentes que comporão o sistema, definindo suas funções, responsabilidades e interações.
+  expected_output: >
+    Especificações detalhadas para cada agente, incluindo suas funções, responsabilidades e como eles interagem entre si.
+    Crie os arquivos agents.yaml com as seguintes formatações:
+    nome_do_agente:
+      role: >
+        Descrição do papel do agente no sistema.
+      goal: >
+        Objetivo principal do agente.
+      backstory: >
+        Breve história de fundo que define a experiência e habilidades do agente.
+
+    Obs: Os agentes devem ter um nome em snake case
+  agent: designer_de_agentes
+
+planejar_e_descrever_as_tarefas:
+  description: >
+    Dividir o problema em tarefas realizáveis e alocar essas tarefas aos agentes mais adequados.
+  expected_output: >
+    Lista de tarefas detalhadas, cada uma atribuída ao agente responsável, com descrições claras do que precisa ser feito.
+    Crie os arquivos tasks.yaml com as seguintes formatações:
+    nome_da_tarefa:
+      description: >
+        description aqui
+      expected_output: >
+        expected_output aqui
+      agent: >
+        agent aqui
+        
+    Obs: As tasks devem ter um nome em snake case
+  agent: analista_de_tarefas
+
+criar_o_script_de_orquestracao:
+  description: >
+    Implementar o script de orquestração que integra os agentes e tarefas definidas.
+  expected_output: >
+    Arquivo crew.py funcional que carrega os agentes e tarefas, organizando e executando-os conforme o planejado.
+    O arquivo deve seguir a formatacao:
+
+    from crewai import Agent, Crew, Process, Task
+    from crewai.project import CrewBase, agent, crew, task
+    from crewai.agents.agent_builder.base_agent import BaseAgent
+    from typing import List
+    # If you want to run a snippet of code before or after the crew starts,
+    # you can use the @before_kickoff and @after_kickoff decorators
+    # https://docs.crewai.com/concepts/crews#example-crew-class-with-decorators
+
+    @CrewBase
+    class CreateCrew():
+        """CreateCrew crew"""
+
+        agents: List[BaseAgent]
+        tasks: List[Task]
+
+        # Learn more about YAML configuration files here:
+        # Agents: https://docs.crewai.com/concepts/agents#yaml-configuration-recommended
+        # Tasks: https://docs.crewai.com/concepts/tasks#yaml-configuration-recommended
+        
+        # If you would like to add tools to your agents, you can learn more about it here:
+        # https://docs.crewai.com/concepts/agents#agent-tools
+        @agent
+        def researcher(self) -> Agent:
+            return Agent(
+                config=self.agents_config['researcher'], # type: ignore[index]
+                verbose=True
+            )
+
+        @agent
+        def reporting_analyst(self) -> Agent:
+            return Agent(
+                config=self.agents_config['reporting_analyst'], # type: ignore[index]
+                verbose=True
+            )
+
+        # To learn more about structured task outputs,
+        # task dependencies, and task callbacks, check out the documentation:
+        # https://docs.crewai.com/concepts/tasks#overview-of-a-task
+        @task
+        def research_task(self) -> Task:
+            return Task(
+                config=self.tasks_config['research_task'], # type: ignore[index]
+            )
+
+        @task
+        def reporting_task(self) -> Task:
+            return Task(
+                config=self.tasks_config['reporting_task'], # type: ignore[index]
+                output_file='report.md'
+            )
+
+        @crew
+        def crew(self) -> Crew:
+            """Creates the CreateCrew crew"""
+            # To learn how to add knowledge sources to your crew, check out the documentation:
+            # https://docs.crewai.com/concepts/knowledge#what-is-knowledge
+
+            return Crew(
+                agents=self.agents, # Automatically created by the @agent decorator
+                tasks=self.tasks, # Automatically created by the @task decorator
+                process=Process.sequential,
+                verbose=True,
+                # process=Process.hierarchical, # In case you wanna use that instead https://docs.crewai.com/how-to/Hierarchical/
+            )
+  agent: engenheiro_de_integracao
+
+testar_e_ajustar_o_sistema:
+  description: >
+    Testar e validar o sistema de agentes para garantir que ele funcione conforme o esperado.
+  expected_output: >
+    Relatório de testes detalhado, incluindo quaisquer problemas encontrados e as correções implementadas para garantir o desempenho ideal do sistema.
+  agent: qa_de_agentes
